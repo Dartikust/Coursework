@@ -1,0 +1,2 @@
+C:\msys64\mingw64\bin\ar.exe qc libproject_model.a CMakeFiles/project_model.dir/project.cpp.obj
+C:\msys64\mingw64\bin\ranlib.exe libproject_model.a
