@@ -71,29 +71,29 @@ include CMakeFiles/project_qt.dir/flags.make
 CMakeFiles/project_qt.dir/codegen:
 .PHONY : CMakeFiles/project_qt.dir/codegen
 
-CMakeFiles/project_qt.dir/qt_main.cpp.obj: CMakeFiles/project_qt.dir/flags.make
-CMakeFiles/project_qt.dir/qt_main.cpp.obj: CMakeFiles/project_qt.dir/includes_CXX.rsp
-CMakeFiles/project_qt.dir/qt_main.cpp.obj: C:/Users/Comp/Documents/NSU3/OOP/Proj/qt_main.cpp
-CMakeFiles/project_qt.dir/qt_main.cpp.obj: CMakeFiles/project_qt.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Comp\Documents\NSU3\OOP\Proj\build-qt\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/project_qt.dir/qt_main.cpp.obj"
-	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/project_qt.dir/qt_main.cpp.obj -MF CMakeFiles\project_qt.dir\qt_main.cpp.obj.d -o CMakeFiles\project_qt.dir\qt_main.cpp.obj -c C:\Users\Comp\Documents\NSU3\OOP\Proj\qt_main.cpp
+CMakeFiles/project_qt.dir/main.cpp.obj: CMakeFiles/project_qt.dir/flags.make
+CMakeFiles/project_qt.dir/main.cpp.obj: CMakeFiles/project_qt.dir/includes_CXX.rsp
+CMakeFiles/project_qt.dir/main.cpp.obj: C:/Users/Comp/Documents/NSU3/OOP/Proj/main.cpp
+CMakeFiles/project_qt.dir/main.cpp.obj: CMakeFiles/project_qt.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Comp\Documents\NSU3\OOP\Proj\build-qt\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/project_qt.dir/main.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/project_qt.dir/main.cpp.obj -MF CMakeFiles\project_qt.dir\main.cpp.obj.d -o CMakeFiles\project_qt.dir\main.cpp.obj -c C:\Users\Comp\Documents\NSU3\OOP\Proj\main.cpp
 
-CMakeFiles/project_qt.dir/qt_main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/project_qt.dir/qt_main.cpp.i"
-	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Comp\Documents\NSU3\OOP\Proj\qt_main.cpp > CMakeFiles\project_qt.dir\qt_main.cpp.i
+CMakeFiles/project_qt.dir/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/project_qt.dir/main.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Comp\Documents\NSU3\OOP\Proj\main.cpp > CMakeFiles\project_qt.dir\main.cpp.i
 
-CMakeFiles/project_qt.dir/qt_main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/project_qt.dir/qt_main.cpp.s"
-	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Comp\Documents\NSU3\OOP\Proj\qt_main.cpp -o CMakeFiles\project_qt.dir\qt_main.cpp.s
+CMakeFiles/project_qt.dir/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/project_qt.dir/main.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Comp\Documents\NSU3\OOP\Proj\main.cpp -o CMakeFiles\project_qt.dir\main.cpp.s
 
 # Object files for target project_qt
 project_qt_OBJECTS = \
-"CMakeFiles/project_qt.dir/qt_main.cpp.obj"
+"CMakeFiles/project_qt.dir/main.cpp.obj"
 
 # External object files for target project_qt
 project_qt_EXTERNAL_OBJECTS =
 
-project_qt.exe: CMakeFiles/project_qt.dir/qt_main.cpp.obj
+project_qt.exe: CMakeFiles/project_qt.dir/main.cpp.obj
 project_qt.exe: CMakeFiles/project_qt.dir/build.make
 project_qt.exe: libproject_model.a
 project_qt.exe: C:/Users/Comp/Qt/6.12.1/mingw_64/lib/libQt6Widgets.a

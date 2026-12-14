@@ -102,7 +102,7 @@ namespace coursework {
         std::list<Project> projects;
 
         const Student* findStudent(int id) const;
-        bool hasProjectTitle(const std::string& title) const;
+        Project* findProject(int id);
         void load(const std::filesystem::path& path);
         void save(const std::filesystem::path& path) const;
     };

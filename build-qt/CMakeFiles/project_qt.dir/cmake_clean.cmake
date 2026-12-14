@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/project_qt.dir/qt_main.cpp.obj"
-  "CMakeFiles/project_qt.dir/qt_main.cpp.obj.d"
+  "CMakeFiles/project_qt.dir/main.cpp.obj"
+  "CMakeFiles/project_qt.dir/main.cpp.obj.d"
   "libproject_qt.dll.a"
   "project_qt.exe"
   "project_qt.exe.manifest"

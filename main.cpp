@@ -194,18 +194,15 @@ namespace {
         }
 
         Project* currentProject() const {
-            const int id = currentProjectId();
-            const auto project = std::find_if(data.projects.begin(), data.projects.end(), [id](const Project& entry) {
-                return entry.getId() == id;
-            });
-            return project == data.projects.end() ? nullptr : &*project;
+            return data.findProject(currentProjectId());
         }
 
         void refreshProjects(int selectedId, bool keepRows) {
             const QSignalBlocker blocker(projectList);
             projectList->clear();
             for (const Project& project : data.projects) {
-                auto* item = new QListWidgetItem(QString::fromStdString(project.getTitle()), projectList);
+                const auto label = QString("#%1 · %2").arg(project.getId()).arg(QString::fromStdString(project.getTitle()));
+                auto* item = new QListWidgetItem(label, projectList);
                 item->setData(Qt::UserRole, project.getId());
                 if (project.getId() == selectedId) {
                     projectList->setCurrentItem(item);
@@ -321,13 +318,11 @@ namespace {
                 if (!accepted) {
                     return;
                 }
-                const std::string name = value.toStdString();
-                const auto* project = currentProject();
-                if (value.isEmpty() || (data.hasProjectTitle(name) && (creating || project->getTitle() != name))) {
-                    QMessageBox::warning(this, title, value.isEmpty() ? "Введите название проекта."
-                                                                      : "Проект с таким названием уже есть.");
+                if (value.isEmpty()) {
+                    QMessageBox::warning(this, title, "Введите название проекта.");
                     continue;
                 }
+                const std::string name = value.toStdString();
                 if (creating) {
                     if (change([&] { data.projects.emplace_back(name); return true; })) {
                         refreshProjects(data.projects.back().getId(), false);
@@ -345,12 +340,12 @@ namespace {
         }
 
         void deleteProject() {
-            const auto* project = currentProject();
-            if (!confirmDelete("Удалить проект вместе с его задачами и результатами?")) {
+            const int id = currentProjectId();
+            if (!confirmDelete(QString("Удалить проект #%1 вместе с его задачами и результатами?").arg(id))) {
                 return;
             }
             change([&] {
-                data.projects.remove_if([project](const Project& entry) { return &entry == project; });
+                data.projects.remove_if([id](const Project& entry) { return entry.getId() == id; });
                 return true;
             });
         }

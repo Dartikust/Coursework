@@ -325,10 +325,11 @@ namespace coursework {
         return student == students.end() ? nullptr : &*student;
     }
 
-    bool ProjectData::hasProjectTitle(const std::string& title) const {
-        return std::any_of(projects.begin(), projects.end(), [&title](const Project& project) {
-            return project.getTitle() == title;
+    Project* ProjectData::findProject(int id) {
+        const auto project = std::find_if(projects.begin(), projects.end(), [id](const Project& entry) {
+            return entry.getId() == id;
         });
+        return project == projects.end() ? nullptr : &*project;
     }
 
     void ProjectData::load(const std::filesystem::path& path) {
@@ -372,7 +373,7 @@ namespace coursework {
             bool completed;
             std::string title;
             if (!(input >> id >> completed) || id <= previousId || id >= nextProjectId
-                || !readText(input, title) || title.empty() || restored.hasProjectTitle(title)) {
+                || !readText(input, title) || title.empty()) {
                 throw invalidFile;
             }
             Project project(id, title);

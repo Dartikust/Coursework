@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Users/Comp/Documents/NSU3/OOP/Proj/qt_main.cpp" "CMakeFiles/project_qt.dir/qt_main.cpp.obj" "gcc" "CMakeFiles/project_qt.dir/qt_main.cpp.obj.d"
+  "C:/Users/Comp/Documents/NSU3/OOP/Proj/main.cpp" "CMakeFiles/project_qt.dir/main.cpp.obj" "gcc" "CMakeFiles/project_qt.dir/main.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

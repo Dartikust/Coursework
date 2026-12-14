@@ -1,5 +1,4 @@
 C:/Users/Comp/Documents/NSU3/OOP/Proj/build-qt/CMakeFiles/project_model.dir
-C:/Users/Comp/Documents/NSU3/OOP/Proj/build-qt/CMakeFiles/project_console.dir
 C:/Users/Comp/Documents/NSU3/OOP/Proj/build-qt/CMakeFiles/project_qt.dir
 C:/Users/Comp/Documents/NSU3/OOP/Proj/build-qt/CMakeFiles/edit_cache.dir
 C:/Users/Comp/Documents/NSU3/OOP/Proj/build-qt/CMakeFiles/rebuild_cache.dir

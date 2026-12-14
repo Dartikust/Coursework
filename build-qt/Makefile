@@ -129,19 +129,6 @@ project_model/fast:
 .PHONY : project_model/fast
 
 #=============================================================================
-# Target rules for targets named project_console
-
-# Build rule for target.
-project_console: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 project_console
-.PHONY : project_console
-
-# fast build rule for target.
-project_console/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_console.dir\build.make CMakeFiles/project_console.dir/build
-.PHONY : project_console/fast
-
-#=============================================================================
 # Target rules for targets named project_qt
 
 # Build rule for target.
@@ -159,7 +146,7 @@ main.obj: main.cpp.obj
 
 # target to build an object file
 main.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_console.dir\build.make CMakeFiles/project_console.dir/main.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_qt.dir\build.make CMakeFiles/project_qt.dir/main.cpp.obj
 .PHONY : main.cpp.obj
 
 main.i: main.cpp.i
@@ -167,7 +154,7 @@ main.i: main.cpp.i
 
 # target to preprocess a source file
 main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_console.dir\build.make CMakeFiles/project_console.dir/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_qt.dir\build.make CMakeFiles/project_qt.dir/main.cpp.i
 .PHONY : main.cpp.i
 
 main.s: main.cpp.s
@@ -175,7 +162,7 @@ main.s: main.cpp.s
 
 # target to generate assembly for a file
 main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_console.dir\build.make CMakeFiles/project_console.dir/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_qt.dir\build.make CMakeFiles/project_qt.dir/main.cpp.s
 .PHONY : main.cpp.s
 
 project.obj: project.cpp.obj
@@ -202,30 +189,6 @@ project.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_model.dir\build.make CMakeFiles/project_model.dir/project.cpp.s
 .PHONY : project.cpp.s
 
-qt_main.obj: qt_main.cpp.obj
-.PHONY : qt_main.obj
-
-# target to build an object file
-qt_main.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_qt.dir\build.make CMakeFiles/project_qt.dir/qt_main.cpp.obj
-.PHONY : qt_main.cpp.obj
-
-qt_main.i: qt_main.cpp.i
-.PHONY : qt_main.i
-
-# target to preprocess a source file
-qt_main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_qt.dir\build.make CMakeFiles/project_qt.dir/qt_main.cpp.i
-.PHONY : qt_main.cpp.i
-
-qt_main.s: qt_main.cpp.s
-.PHONY : qt_main.s
-
-# target to generate assembly for a file
-qt_main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\project_qt.dir\build.make CMakeFiles/project_qt.dir/qt_main.cpp.s
-.PHONY : qt_main.cpp.s
-
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -234,7 +197,6 @@ help:
 	@echo ... depend
 	@echo ... edit_cache
 	@echo ... rebuild_cache
-	@echo ... project_console
 	@echo ... project_model
 	@echo ... project_qt
 	@echo ... main.obj
@@ -243,9 +205,6 @@ help:
 	@echo ... project.obj
 	@echo ... project.i
 	@echo ... project.s
-	@echo ... qt_main.obj
-	@echo ... qt_main.i
-	@echo ... qt_main.s
 .PHONY : help
 
 

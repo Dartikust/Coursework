@@ -100,16 +100,18 @@ void ProjectModelTests::findsStudentsAndManagesProjectStatus() {
     const int studentId = data.students.front().id;
     QCOMPARE(data.findStudent(studentId), &data.students.front());
     QVERIFY(data.findStudent(0) == nullptr);
-    QVERIFY(data.hasProjectTitle("Planner"));
     auto& project = data.projects.front();
+    const int projectId = project.getId();
+    QCOMPARE(data.findProject(projectId), &project);
+    QVERIFY(data.findProject(0) == nullptr);
     QVERIFY(!project.isCompleted());
     QVERIFY(project.addTask("Draft", ""));
     project.setCompleted(true);
     QVERIFY(project.isCompleted());
     QVERIFY(!project.getTasks().front().done);
     project.rename("Survey");
-    QVERIFY(!data.hasProjectTitle("Planner"));
-    QVERIFY(data.hasProjectTitle("Survey"));
+    QCOMPARE(data.findProject(projectId), &project);
+    QCOMPARE(project.getTitle(), std::string("Survey"));
     project.setCompleted(false);
     QVERIFY(!project.isCompleted());
 }
@@ -155,12 +157,19 @@ void ProjectModelTests::savesAndRestoresProjects() {
     restored.students.emplace_back("Vera");
     restored.projects.emplace_back("Survey");
     QCOMPARE(restored.students.back().id, studentId + 1);
-    QCOMPARE(restored.projects.back().getId(), projectId + 1);
-    saved.rename("Updated");
+    const int secondProjectId = restored.projects.back().getId();
+    QCOMPARE(secondProjectId, projectId + 1);
+    saved.rename("Survey");
     restored.save(path);
     data.load(path);
-    QVERIFY(data.hasProjectTitle("Updated"));
-    QVERIFY(!data.hasProjectTitle("Planner"));
+    QCOMPARE(data.projects.size(), std::size_t{2});
+    const auto* firstProject = data.findProject(projectId);
+    const auto* secondProject = data.findProject(secondProjectId);
+    QVERIFY(firstProject && secondProject && firstProject != secondProject);
+    QCOMPARE(firstProject->getTitle(), std::string("Survey"));
+    QCOMPARE(secondProject->getTitle(), firstProject->getTitle());
+    QCOMPARE(firstProject->getTasks().size(), std::size_t{2});
+    QVERIFY(secondProject->getTasks().empty());
 }
 
 void ProjectModelTests::rejectsInvalidData_data() {
@@ -168,6 +177,7 @@ void ProjectModelTests::rejectsInvalidData_data() {
     QTest::newRow("bad version") << QByteArray("PROJECT_DATA_V2 2 2 0 0");
     QTest::newRow("negative count") << QByteArray("PROJECT_DATA_V1 2 2 -1");
     QTest::newRow("duplicate student ID") << QByteArray(R"(PROJECT_DATA_V1 2 2 2 1 "Anna" 1 "Vera" 0)");
+    QTest::newRow("duplicate project ID") << QByteArray(R"(PROJECT_DATA_V1 1 2 0 2 1 0 "Planner" 0 0 0 1 0 "Survey" 0 0 0)");
     QTest::newRow("unquoted name") << QByteArray("PROJECT_DATA_V1 2 2 1 1 Anna 0");
     QTest::newRow("unknown member") << QByteArray(R"(PROJECT_DATA_V1 3 2 1 1 "Anna" 1 1 0 "Planner" 1 2 0 0)");
     QTest::newRow("duplicate member") << QByteArray(R"(PROJECT_DATA_V1 2 2 1 1 "Anna" 1 1 0 "Planner" 2 1 1 0 0)");
