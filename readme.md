@@ -36,14 +36,15 @@ $env:Path = "$qt\bin;$env:Path"
 
 ## Тесты и покрытие
 
-Для тестов нужен модуль Test из Qt 6.3 или новее, а для замера покрытия — `gcov` из того же комплекта MinGW, что и компилятор. Команды выполняются из папки `Proj` с тем же значением `$qt`. Для замера с нуля нужно указать пустой каталог сборки.
+Тесты собираются отдельно, из папки `tests`. Для них нужен модуль Test из Qt 6.3 или новее, а для замера покрытия — `gcov` из того же комплекта MinGW, что и компилятор. Команды выполняются из папки `Proj` с тем же значением `$qt`. Для замера с нуля нужно указать пустой каталог сборки.
 
 ```powershell
 $env:Path = "$qt\bin;$env:Path"
-cmake -S . -B build-coverage -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_PREFIX_PATH=$qt" -DBUILD_TESTING=ON -DPROJECT_ENABLE_COVERAGE=ON
-cmake --build build-coverage --target project_model_tests --parallel
+cmake -S tests -B build-coverage -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_PREFIX_PATH=$qt" -DPROJECT_ENABLE_COVERAGE=ON
+cmake --build build-coverage --parallel
 ctest --test-dir build-coverage --output-on-failure
-gcov -b -n build-coverage/CMakeFiles/project_model.dir/project.cpp.obj |
+$modelObject = Get-ChildItem build-coverage/CMakeFiles/project_model.dir -Recurse -Filter project.cpp.obj -File
+gcov -b -n $modelObject.FullName |
     Select-String -Pattern "File '(.+[/\\])?project\.cpp'$" -Context 0,4
 ```
 
